@@ -16,7 +16,7 @@ public class Picture
     private Triangle roof;
     private Circle sun;
     private boolean drawn;
-     private Circle sun2;
+     
 
     /**
      * Constructor for objects of class Picture
@@ -28,7 +28,7 @@ public class Picture
         roof = new Triangle();  
         sun = new Circle();
         drawn = false;
-         sun2 = new Circle();
+         
     }
 
     /**
@@ -53,20 +53,28 @@ public class Picture
             roof.moveVertical(-60);
             roof.makeVisible();
     
-            sun.changeColor("blue");
+            sun.changeColor("yellow");
             sun.moveHorizontal(100);
             sun.moveVertical(-40);
             sun.changeSize(80);
             sun.makeVisible();
+            
             drawn = true;
-             sun2.changeColor("yellow");
-            sun2.moveHorizontal(-140);
-            sun2.moveVertical(-40);
-            sun2.changeSize(80);
-            sun2.makeVisible();
+            
+        }
+    }
+    public void Sunset()
+    {
+        if(drawn==true)
+        {
+            sun.slowMoveVertical(300);
         }
     }
 
+    public void Reset()
+    {
+        sun.moveVertical(-300);
+    }
     /**
      * Change this picture to black/white display
      */
@@ -76,7 +84,7 @@ public class Picture
         window.changeColor("white");
         roof.changeColor("black");
         sun.changeColor("black");
-         sun2.changeColor("black");
+        
     }
 
     /**
@@ -87,7 +95,7 @@ public class Picture
         wall.changeColor("red");
         window.changeColor("black");
         roof.changeColor("green");
-        sun.changeColor("blue");
-        sun2.changeColor("yellow");
+        sun.changeColor("yellow");
+        
     }
 }
